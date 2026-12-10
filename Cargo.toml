@@ -5,5 +5,10 @@ edition = "2021"
 
 [dependencies]
 # Local checkout of PR #275; crates.io does not have the Termux fallback.
-rustls-platform-verifier = { path = "rustls-platform-verifier/rustls-platform-verifier", features = ["dbg"] }
+rustls-platform-verifier = { path = "rustls-platform-verifier/rustls-platform-verifier" }
 rustls = { version = "0.23", default-features = false, features = ["std", "ring", "tls12"] }
+
+# `dbg` only builds off Android: PR #275 gates `new_with_fake_root` on
+# `ffi-testing`, so `verifier_for_dbg` fails to compile for Android targets.
+[target.'cfg(not(target_os = "android"))'.dependencies]
+rustls-platform-verifier = { path = "rustls-platform-verifier/rustls-platform-verifier", features = ["dbg"] }
