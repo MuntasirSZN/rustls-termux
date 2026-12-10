@@ -5,5 +5,5 @@ edition = "2021"
 
 [dependencies]
 # Local checkout of PR #275; crates.io does not have the Termux fallback.
-rustls-platform-verifier = { path = "rustls-platform-verifier/rustls-platform-verifier" }
+rustls-platform-verifier = { path = "rustls-platform-verifier/rustls-platform-verifier", features = ["dbg"] }
 rustls = { version = "0.23", default-features = false, features = ["std", "ring", "tls12"] }
